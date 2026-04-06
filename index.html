@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Shop Gen Z</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background:#0f172a; color:white;}
+    header {padding:20px; text-align:center; background:linear-gradient(45deg,#7c3aed,#06b6d4);}
+    nav {display:flex; justify-content:center; gap:15px; padding:10px;}
+    nav button {padding:10px 15px; border:none; border-radius:10px; cursor:pointer; background:#1e293b; color:white;}
+    section {padding:20px; display:none;}
+    section.active {display:block;}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;}
+    .card {background:#1e293b; padding:15px; border-radius:15px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.3);} 
+    .card img {width:100%; border-radius:10px;}
+    button.order {margin-top:10px; background:#7c3aed; color:white; padding:8px; border:none; border-radius:8px; cursor:pointer;}
+    footer {text-align:center; padding:15px; background:#020617; margin-top:20px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Coffee Shop Hits ☕</h1>
+  <p>Tempat nongkrong favorit Gen Z</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('coffee')">Coffee</button>
+  <button onclick="showPage('food')">Food</button>
+  <button onclick="showPage('dessert')">Dessert</button>
+  <button onclick="showPage('order')">Order</button>
+  <button onclick="showPage('payment')">QRIS</button>
+</nav>
+
+<section id="home" class="active">
+  <h2>Welcome to Coffee Shop</h2>
+  <p>Kami menyajikan kopi terbaik dengan suasana cozy dan modern untuk kamu!</p>
+</section>
+
+<section id="coffee">
+  <h2>Signature Coffee</h2>
+  <div class="grid" style="margin-top:2rem; max-width: 100px; margin-left: auto;margin-right:auto; margin-top: 2rem;">
+    <div class="card">
+      <img src="https://coffeeland.co.id/wp-content/uploads/2019/11/kopi-susu-534x800.jpg" />
+      <h3>Aren Milk Coffee</h3>
+      <p>Rp 25.000</p>
+      <button class="order" onclick="addOrder('Aren Milk Coffee')">Order</button>
+    </div>
+  </div>
+</section>
+
+<section id="food">
+  <h2>Menu Makanan</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://source.unsplash.com/300x200/?curry" />
+      <h3>Chicken Curry</h3>
+      <p>Rp 35.000</p>
+      <button class="order" onclick="addOrder('Chicken Curry')">Order</button>
+    </div>
+    <div class="card">
+      <img src="https://source.unsplash.com/300x200/?katsu" />
+      <h3>Chicken Katsu</h3>
+      <p>Rp 30.000</p>
+      <button class="order" onclick="addOrder('Chicken Katsu')">Order</button>
+    </div>
+    <div class="card">
+      <img src="https://source.unsplash.com/300x200/?noodles" />
+      <h3>Mie Ayam</h3>
+      <p>Rp 20.000</p>
+      <button class="order" onclick="addOrder('Mie Ayam')">Order</button>
+    </div>
+  </div>
+</section>
+
+<section id="dessert">
+  <h2>Menu Dessert</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://source.unsplash.com/300x200/?cupcake" />
+      <h3>Cup Cake</h3>
+      <p>Rp 15.000</p>
+      <button class="order" onclick="addOrder('Cup Cake')">Order</button>
+    </div>
+    <div class="card">
+      <img src="https://source.unsplash.com/300x200/?milkshake" />
+      <h3>Milkshake</h3>
+      <p>Rp 18.000</p>
+      <button class="order" onclick="addOrder('Milkshake')">Order</button>
+    </div>
+    <div class="card">
+      <img src="https://source.unsplash.com/300x200/?icecream" />
+      <h3>Ice Cream</h3>
+      <p>Rp 12.000</p>
+      <button class="order" onclick="addOrder('Ice Cream')">Order</button>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Pesanan Kamu</h2>
+  <ul id="orderList"></ul>
+</section>
+
+<section id="payment">
+  <h2>Pembayaran QRIS</h2>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=CoffeeShopPayment" />
+  <p>Scan QR untuk bayar</p>
+</section>
+
+<footer>
+  <p>Alamat: Jakarta, Indonesia</p>
+</footer>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+  }
+
+  function addOrder(item) {
+    const list = document.getElementById('orderList');
+    const li = document.createElement('li');
+    li.textContent = item;
+    list.appendChild(li);
+  }
+</script>
+
+</body>
+</html>
